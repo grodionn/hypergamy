@@ -6,7 +6,7 @@ A Minecraft meme mod. It adds one item, `hypergamy`: a leaflet with the hypergam
 
 > Dark slapstick humour: blocky cartoon violence, no blood. The mod is about Minecraft monsters and nothing else.
 
-![An iron golem and a warden cry on their knees and then hold the pistol to the temple](art/scene.jpg)
+![A warden and a wither skeleton cry on their knees and then hold the pistol to the temple](art/scene.jpg)
 
 ## Using it
 - Get the leaflet from the `hypergamy` creative tab, with `/give @s hypergamy:hypergamy`, or craft it from paper, pink dye and light blue dye (shapeless).
