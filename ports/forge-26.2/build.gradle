@@ -1,0 +1,22 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+minecraft {
+    runs {
+        configureEach { workingDir = layout.projectDirectory.dir('run') }
+        register('client') {}
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+dependencies { implementation minecraft.dependency('net.minecraftforge:forge:26.2-65.1.6') }
+
+ext.hg = [mc: '26.2', java: 25, roots: ['mc26', 'mc26.2', 'forge26'],
+          meta: [fmlRange: '[65,)', loaderRange: '[65,)', minecraftRange: '[26.2,26.3)', packFormats: '"min_format":107,"max_format":[107,0]']]
+apply from: '../common.gradle'

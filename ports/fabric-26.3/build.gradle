@@ -1,0 +1,11 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.19.6' }
+
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.167.0+26.3'
+}
+
+ext.hg = [mc: '26.3', java: 25, roots: ['mc26', 'mc26.3', 'fabric', 'fabric26'], meta: [loaderMin: '0.18.4', packFormats: '"min_format":121,"max_format":[121,0]']]
+apply from: '../common.gradle'

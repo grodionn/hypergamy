@@ -1,0 +1,8 @@
+dist/
+.gradle/
+build/
+run/
+run-play/
+build-logs/
+qa/
+__pycache__/

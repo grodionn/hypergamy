@@ -1,0 +1,40 @@
+// NeoForge 1.20.1 kept Forge's packages, so it shares the Forge entry point.
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.149'
+}
+
+legacyForge {
+    enable { neoForgeVersion = '1.20.1-47.1.106' }
+    runs {
+        client {
+            client()
+            // -Pplay: a visible game to play in, with its own folder.
+            if (project.hasProperty('play')) {
+                gameDirectory = file('run-play')
+                programArguments.addAll('--quickPlaySingleplayer', 'hypergamy', '--username', 'Grodion', '--width', '1600', '--height', '900')
+            }
+            if (project.hasProperty('qa')) programArguments.addAll('--quickPlaySingleplayer', 'qa', '--width', '1280', '--height', '720')
+        }
+    }
+    mods { hypergamy { sourceSet sourceSets.main } }
+}
+
+// Other people's mods for tests: -Pmods=FOLDER, relative to the repository. The plugin remaps modules only, so the
+// folder is offered as a repository.
+if (project.hasProperty('mods')) {
+    def jars = file("../../${project.property('mods')}")
+    repositories { flatDir { dirs jars } }
+    jars.listFiles().findAll { it.name.endsWith('.jar') }.each { dependencies.add('modRuntimeOnly', "qa:${it.name[0..-5]}:0") }
+}
+
+repositories { mavenCentral() }
+dependencies { annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' }
+mixin {
+    add sourceSets.main, 'hypergamy.refmap.json'
+    config 'hypergamy.mixins.json'
+}
+
+ext.hg = [mc: '1.20.1', java: 17, roots: ['legacy', 'forge-legacy', 'mc1.20.1'],
+          meta: [fmlRange: '[47,)', loaderRange: '[47.1,)', minecraftRange: '[1.20.1]', packFormats: '"pack_format":15']]
+apply from: '../common.gradle'

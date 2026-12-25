@@ -1,0 +1,80 @@
+{
+  "bawl": {
+    "subtitle": "subtitles.hypergamy.bawl",
+    "sounds": [
+      "mob/ghast/moan3",
+      "mob/ghast/moan4",
+      {
+        "name": "mob/ghast/moan1",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "whine": {
+    "subtitle": "subtitles.hypergamy.whine",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wolf.whine",
+        "type": "event"
+      }
+    ]
+  },
+  "sniff": {
+    "subtitle": "subtitles.hypergamy.sniff",
+    "sounds": [
+      "mob/sniffer/sniffing1",
+      "mob/sniffer/sniffing2",
+      "mob/sniffer/sniffing3"
+    ]
+  },
+  "pop": {
+    "subtitle": "subtitles.hypergamy.pop",
+    "sounds": [
+      "block/bubble_column/bubble1",
+      "block/bubble_column/bubble2"
+    ]
+  },
+  "cock": {
+    "subtitle": "subtitles.hypergamy.cock",
+    "sounds": [
+      "item/crossbow/loading_end"
+    ]
+  },
+  "shot": {
+    "subtitle": "subtitles.hypergamy.shot",
+    "sounds": [
+      "fireworks/blast1"
+    ]
+  },
+  "boom": {
+    "sounds": [
+      {
+        "name": "random/explode1",
+        "volume": 0.12
+      },
+      {
+        "name": "random/explode2",
+        "volume": 0.12
+      },
+      {
+        "name": "random/explode3",
+        "volume": 0.12
+      },
+      {
+        "name": "random/explode4",
+        "volume": 0.12
+      }
+    ]
+  },
+  "echo": {
+    "sounds": [
+      "fireworks/blast_far1"
+    ]
+  },
+  "slide": {
+    "sounds": [
+      "block/iron_trapdoor/close1",
+      "block/iron_trapdoor/close2"
+    ]
+  }
+}

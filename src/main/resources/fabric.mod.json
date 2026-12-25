@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "hypergamy",
+  "version": "${modVersion}",
+  "name": "Hypergamy",
+  "description": "${modDescription}",
+  "authors": ["Grodion"],
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {"main": ["dev.hypergamy.HypergamyFabric"]},
+  "mixins": ["hypergamy.mixins.json"],
+  "depends": {"fabricloader": ">=${loaderMin}", "minecraft": "${gameVersion}", "java": ">=${javaVersion}", "fabric-api": "*"}
+}

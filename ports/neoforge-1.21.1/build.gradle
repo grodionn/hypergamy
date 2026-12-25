@@ -1,0 +1,13 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+neoForge {
+    version = '21.1.267'
+    runs { client { client() } }
+    mods { hypergamy { sourceSet sourceSets.main } }
+}
+
+ext.hg = [mc: '1.21.1', java: 21, roots: ['legacy', 'mc1.21.1', 'neoforge'], meta: [loaderRange: '[21.1,)', minecraftRange: '[1.21.1]', packFormats: '"pack_format":48,"supported_formats":[34,48]']]
+apply from: '../common.gradle'

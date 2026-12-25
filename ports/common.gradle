@@ -1,0 +1,40 @@
+// Shared by every port. A port sets ext.hg = [mc:, java:, roots:, meta:] and applies this file.
+// roots are folders in src/, each with java and resources; no file may stand in two roots of one port.
+def repo = file('../..')
+def props = new Properties()
+new File(repo, 'gradle.properties').withInputStream { props.load(it) }
+def hg = project.ext.hg
+def kind = projectDir.name.tokenize('-').first()
+// -Pqa adds the scripted client scene of tools/shots.py; release builds never have it.
+def qa = project.hasProperty('qa') ? [hg.java == 25 ? 'qa-26' : 'qa-legacy', kind == 'fabric' ? 'qa-fabric' : 'qa-forge'] : []
+
+group = props.group
+version = props.modVersion
+base.archivesName = "hypergamy-${projectDir.name.tokenize('-').first()}-mc${hg.mc}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(hg.java)
+(['main', 'mixin-common'] + hg.roots + qa).each { root ->
+    sourceSets.main.java.srcDir(new File(repo, "src/$root/java"))
+    sourceSets.main.resources.srcDir(new File(repo, "src/$root/resources"))
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+def metadata = [modVersion: props.modVersion, javaVersion: hg.java, gameVersion: hg.mc, loaderMin: '', loaderRange: '', minecraftRange: '', fmlRange: '',
+                mixinJava: hg.java == 17 ? 17 : 21,
+                refmap: hg.mc == '1.20.1' || kind == 'fabric' && hg.java < 25 ? '"refmap":"hypergamy.refmap.json",' : '',
+                modDescription: 'Show any hostile monster the hypergamy leaflet: it bursts into tears, draws a pistol with its own hand and is gone.'] + hg.meta
+processResources {
+    inputs.properties(metadata)
+    inputs.file(new File(repo, 'ports/common.gradle'))
+    if (kind != 'fabric') exclude 'fabric.mod.json'
+    // NeoForge 1.20.1 still reads Forge's file.
+    def oldToml = kind == 'forge' || hg.mc == '1.20.1'
+    if (kind == 'fabric' || !oldToml) exclude 'META-INF/mods.toml'
+    if (kind != 'neoforge' || oldToml) exclude 'META-INF/neoforge.mods.toml'
+    if (hg.mc == '1.20.1') eachFile { it.path = it.path.replace('/tags/entity_type/', '/tags/entity_types/') }
+    filesMatching(['fabric.mod.json', 'META-INF/*.toml', 'pack.mcmeta', 'hypergamy.mixins.json']) { expand(metadata) }
+    inputs.property('qa', !qa.isEmpty())
+    if (qa && kind == 'fabric') filesMatching('fabric.mod.json') { filter { it.replace('"entrypoints": {', '"entrypoints": {"client": ["dev.hypergamy.qa.QaFabric"], ') } }
+}
+
+// Forge finds mixins through the manifest, the others through their metadata.
+if (kind == 'forge' || hg.mc == '1.20.1' && kind == 'neoforge') jar.manifest.attributes 'MixinConfigs': 'hypergamy.mixins.json'

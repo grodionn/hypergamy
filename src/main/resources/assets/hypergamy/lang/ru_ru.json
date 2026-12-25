@@ -1,0 +1,13 @@
+{
+  "item.hypergamy.hypergamy": "hypergamy",
+  "itemGroup.hypergamy": "hypergamy",
+  "hypergamy.found_out": "Теперь %s знает про гипергамию",
+  "death.attack.hypergamy": "Теперь %1$s знает про гипергамию",
+  "death.attack.hypergamy.player": "Теперь %1$s знает про гипергамию",
+  "subtitles.hypergamy.shot": "Выстрел из пистолета",
+  "subtitles.hypergamy.cock": "Щелчок затвора",
+  "subtitles.hypergamy.bawl": "Монстр ревёт",
+  "subtitles.hypergamy.whine": "Монстр скулит",
+  "subtitles.hypergamy.sniff": "Монстр шмыгает носом",
+  "subtitles.hypergamy.pop": "Пузырь из носа лопается"
+}

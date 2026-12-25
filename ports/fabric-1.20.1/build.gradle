@@ -1,0 +1,17 @@
+plugins { id 'fabric-loom' version '1.10.5' }
+
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.17.3'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.12+1.20.1'
+}
+
+// Other people's mods for tests: -Pmods=FOLDER, relative to the repository.
+if (project.hasProperty('mods')) file("../../${project.property('mods')}").listFiles().findAll { it.name.endsWith('.jar') }.each { dependencies.modRuntimeOnly files(it) }
+
+loom.mixin.defaultRefmapName = 'hypergamy.refmap.json'
+
+ext.hg = [mc: '1.20.1', java: 17, roots: ['legacy', 'fabric', 'fabric-legacy', 'mc1.20.1'], meta: [loaderMin: '0.15.6', packFormats: '"pack_format":15']]
+apply from: '../common.gradle'

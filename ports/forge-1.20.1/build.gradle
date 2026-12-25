@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.spongepowered.mixin' version '0.7.38'
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+
+    runs {
+        client {
+            workingDirectory file('run')
+            mods { hypergamy { source sourceSets.main } }
+        }
+    }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+mixin {
+    add sourceSets.main, 'hypergamy.refmap.json'
+    config 'hypergamy.mixins.json'
+}
+
+ext.hg = [mc: '1.20.1', java: 17, roots: ['legacy', 'forge-legacy', 'mc1.20.1'],
+          meta: [fmlRange: '[47,)', loaderRange: '[47,)', minecraftRange: '[1.20.1]', packFormats: '"pack_format":15']]
+apply from: '../common.gradle'
+
+// Forge looks for classes and mods.toml in one folder during development.
+sourceSets.main.output.resourcesDir = sourceSets.main.java.destinationDirectory.get().asFile
+tasks.named('jar') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+jar.finalizedBy 'reobfJar'

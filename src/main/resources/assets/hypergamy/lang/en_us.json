@@ -1,0 +1,13 @@
+{
+  "item.hypergamy.hypergamy": "hypergamy",
+  "itemGroup.hypergamy": "hypergamy",
+  "hypergamy.found_out": "%s found out about hypergamy",
+  "death.attack.hypergamy": "%1$s found out about hypergamy",
+  "death.attack.hypergamy.player": "%1$s found out about hypergamy",
+  "subtitles.hypergamy.shot": "Pistol fires",
+  "subtitles.hypergamy.cock": "Pistol cocks",
+  "subtitles.hypergamy.bawl": "Monster bawls",
+  "subtitles.hypergamy.whine": "Monster whines",
+  "subtitles.hypergamy.sniff": "Monster sniffles",
+  "subtitles.hypergamy.pop": "Snot bubble pops"
+}
